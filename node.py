@@ -16,6 +16,16 @@ class Node:
         self.bias_gradient = 0.0
         self.is_dropped = False
         self.init_method = init_method
+        self.learning_rate = 0.01
+        self.adam_m = [0.0]*num_weight
+        self.adam_v = [0.0]*num_weight
+        self.adam_beta1 = 0.9
+        self.adam_beta2 = 0.999
+        self.adam_epsilon = 1e-8
+        self.adam_t = 0
+        self.adam_m_bias = 0.0
+        self.adam_v_bias = 0.0
+        
         self.init_node()
 
     def init_node(self):
@@ -38,8 +48,6 @@ class Node:
             raise ValueError(f"알 수 없는 초기화 방식입니다: '{self.init_method}'. "
                          f"지원되는 방식: 'random', 'xavier', 'he'")
         
-
-
     def forward_propagation(self,inputs):
         #calculate output
         #output = act_fun(w^t*x+b)
@@ -48,13 +56,24 @@ class Node:
         self.output = self.activation_fun(self.z)
         return self.output
 
-
-    def backward_propagation(self,downstream_error):
+    def backward_propagation(self,downstream_error,optimizer = 'GD'):
         #TODO
         self.delta = downstream_error * self.activation_derivative(self.z)
         self.bias_gradient = self.delta
+        for i in range(self.num_weight):
+            self.weight_gradients[i] = self.delta * self.inputs[i]
+        if optimizer == 'GD':
+            # w_new = w_old - learning_rate*gradient
+            for i in range(self.num_weight):
+                self.weights[i] -= self.learning_rate * self.weight_gradients[i]
+            self.bias -= self.learning_rate * self.bias_gradient
+        elif optimizer == 'adam':
+
+            pass
+        else:
+            raise ValueError
+
 
     def dropout_node(self):
         #I don't know how to make
         pass
-
