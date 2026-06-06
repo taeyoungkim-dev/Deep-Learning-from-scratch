@@ -68,7 +68,15 @@ class Node:
                 self.weights[i] -= self.learning_rate * self.weight_gradients[i]
             self.bias -= self.learning_rate * self.bias_gradient
         elif optimizer == 'adam':
-
+            for i in range(self.num_weight):
+                #g_t = round L / rouns W
+                self.adam_g = self.weight_gradients[i]
+                #m_t = beta_1 * m_(t-1) + (1-beta_1)*g_t
+                m_t = self.adam_beta1 * self.
+            #v_t = beta_2 * v_(t-1) + (1-beta_2)*(g_t)^2
+            #m_hat_t = m_t/(1-(beta_1)^t)
+            #v_hat_t = v_t/(1-(beta_2)^t)
+            #w_t = w_(t-1) - learning_rate * m_hat_t/(v_hat_t)^(1/2) + epsilon
             pass
         else:
             raise ValueError
