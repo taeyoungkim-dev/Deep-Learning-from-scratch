@@ -72,7 +72,8 @@ class Node:
                 #g_t = round L / rouns W
                 self.adam_g = self.weight_gradients[i]
                 #m_t = beta_1 * m_(t-1) + (1-beta_1)*g_t
-                m_t = self.adam_beta1 * self.
+                self.adam_m_t[i] = self.adam_beta1 * self.adam_m[i] + (1 - self.adam_beta1) * self.adam_g
+
             #v_t = beta_2 * v_(t-1) + (1-beta_2)*(g_t)^2
             #m_hat_t = m_t/(1-(beta_1)^t)
             #v_hat_t = v_t/(1-(beta_2)^t)
